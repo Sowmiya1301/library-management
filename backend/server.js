@@ -6,6 +6,7 @@ import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import bookRoutes from "./routes/bookRoutes.js";
 import cartRoutes from "./routes/cartRoutes.js";
+import rentalRoutes from "./routes/rentalRoutes.js";
 
 const app = express();
 
@@ -19,7 +20,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/books", bookRoutes);
 // Register cart routes
 app.use("/api/cart", cartRoutes);
-
+// Register rental routes
+app.use("/api/rentals", rentalRoutes);
 app.get("/", (req, res) => {
   res.send("Library API is running");
 });
