@@ -5,6 +5,7 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import bookRoutes from "./routes/bookRoutes.js";
+import cartRoutes from "./routes/cartRoutes.js";
 
 const app = express();
 
@@ -16,6 +17,8 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 // Register book routes
 app.use("/api/books", bookRoutes);
+// Register cart routes
+app.use("/api/cart", cartRoutes);
 
 app.get("/", (req, res) => {
   res.send("Library API is running");
