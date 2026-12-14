@@ -9,16 +9,18 @@ import {
 import Home from "./pages/Home";
 import BookDetail from "./pages/BookDetail";
 import AuthForm from "./pages/AuthForm";
+import Cart from "./pages/Cart";
 
 function Navbar() {
-  // re-render on page change
-  useLocation();
+  // current page
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const loggedIn = !!localStorage.getItem("token");
+  const isAuthPage = pathname === "/login" || pathname === "/register";
 
   const logout = () => {
     localStorage.removeItem("token");
-    navigate("/");
+    navigate("/login");
   };
 
   return (
@@ -26,13 +28,14 @@ function Navbar() {
       <Link to="/" className="mr-auto font-bold text-primary">
         Online Library
       </Link>
-      <Link to="/cart">Cart</Link>
-      {loggedIn ? (
-        <button onClick={logout}>Logout</button>
-      ) : (
+      {!isAuthPage && (
         <>
-          <Link to="/login">Login</Link>
-          <Link to="/register">Register</Link>
+          <Link to="/cart">Cart</Link>
+          {loggedIn ? (
+            <button onClick={logout}>Logout</button>
+          ) : (
+            <Link to="/login">Login</Link>
+          )}
         </>
       )}
     </nav>
@@ -56,6 +59,7 @@ export default function App() {
               path="/register"
               element={<AuthForm key="register" mode="register" />}
             />
+            <Route path="/cart" element={<Cart />} />
           </Routes>
         </main>
       </div>

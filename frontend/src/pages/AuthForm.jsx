@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../api";
+import { Link } from "react-router-dom";
 import { getGuestCart, saveGuestCart } from "../guestCart";
 
 export default function AuthForm({ mode }) {
@@ -54,6 +55,16 @@ export default function AuthForm({ mode }) {
       <button className="w-full rounded bg-primary py-2 text-white">
         {isRegister ? "Register" : "Login"}
       </button>
+
+      <p className="text-center text-sm">
+        {isRegister ? "Already have an account? " : "Don't have an account? "}
+        <Link
+          to={isRegister ? "/login" : "/register"}
+          className="text-primary underline"
+        >
+          {isRegister ? "Login" : "Sign up"}
+        </Link>
+      </p>
     </form>
   );
 }
