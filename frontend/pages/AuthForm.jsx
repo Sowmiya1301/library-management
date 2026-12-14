@@ -1,0 +1,59 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../api";
+import { getGuestCart, saveGuestCart } from "../guestCart";
+
+export default function AuthForm({ mode }) {
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const isRegister = mode === "register";
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const body = Object.fromEntries(new FormData(e.target));
+      const { data } = await api.post(`/auth/${mode}`, body);
+      localStorage.setItem("token", data.token);
+
+      const items = getGuestCart();
+      if (items.length) {
+        await api.post("/cart/merge", { items });
+        saveGuestCart([]);
+      }
+      navigate(items.length ? "/cart" : "/");
+    } catch (err) {
+      setError(err.response?.data?.message || "Something went wrong");
+    }
+  };
+
+  const input = "w-full rounded border border-border bg-card px-3 py-2";
+
+  return (
+    <form onSubmit={handleSubmit} className="mx-auto max-w-sm space-y-3">
+      <h1 className="text-2xl font-bold">
+        {isRegister ? "Register" : "Login"}
+      </h1>
+      {isRegister && (
+        <input name="name" placeholder="Name" required className={input} />
+      )}
+      <input
+        name="email"
+        type="email"
+        placeholder="Email"
+        required
+        className={input}
+      />
+      <input
+        name="password"
+        type="password"
+        placeholder="Password"
+        required
+        className={input}
+      />
+      {error && <p className="text-red-600">{error}</p>}
+      <button className="w-full rounded bg-primary py-2 text-white">
+        {isRegister ? "Register" : "Login"}
+      </button>
+    </form>
+  );
+}
