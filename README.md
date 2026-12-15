@@ -16,7 +16,6 @@ A MERN stack web app where users can browse books, add them to rental cart and c
 - Mock checkout: Rs. 100 per book, due in 14 days
 - Confirmation email with Nodemailer
 
-
 ## Installation
 
 ### Requirements
@@ -29,7 +28,7 @@ A MERN stack web app where users can browse books, add them to rental cart and c
 
 1. Clone the project
    ```bash
-   git clone <your-repository-url>
+   git clone https://github.com/Sowmiya1301/library-management.git
    cd library-management
    ```
 2. Create `backend/.env`
