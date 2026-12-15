@@ -17,11 +17,14 @@ export default function AuthForm({ mode }) {
       localStorage.setItem("token", data.token);
 
       const items = getGuestCart();
-      if (items.length) {
-        await api.post("/cart/merge", { items });
-        saveGuestCart([]);
-      }
-      navigate(items.length ? "/cart" : "/");
+      const merge =
+        items.length > 0 &&
+        window.confirm("Add the guest cart books to your account?");
+
+      if (merge) await api.post("/cart/merge", { items });
+      saveGuestCart([]); // clear the guest cart either way
+
+      navigate(merge ? "/cart" : "/books");
     } catch (err) {
       setError(err.response?.data?.message || "Something went wrong");
     }
@@ -63,6 +66,11 @@ export default function AuthForm({ mode }) {
           className="text-primary underline"
         >
           {isRegister ? "Login" : "Sign up"}
+        </Link>
+      </p>
+      <p className="text-center text-sm">
+        <Link to="/books" className="text-primary underline">
+          Continue as guest
         </Link>
       </p>
     </form>

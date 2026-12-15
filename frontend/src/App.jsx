@@ -3,6 +3,7 @@ import {
   Routes,
   Route,
   Link,
+  Navigate,
   useNavigate,
   useLocation,
 } from "react-router-dom";
@@ -25,7 +26,7 @@ function Navbar() {
 
   return (
     <nav className="flex gap-4 border-b border-border bg-card px-6 py-4">
-      <Link to="/" className="mr-auto font-bold text-primary">
+      <Link to="/books" className="mr-auto font-bold text-primary">
         Online Library
       </Link>
       {!isAuthPage && (
@@ -42,6 +43,12 @@ function Navbar() {
   );
 }
 
+// first page, login, or books if already logged in
+function Start() {
+  const loggedIn = !!localStorage.getItem("token");
+  return <Navigate to={loggedIn ? "/books" : "/login"} replace />;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -49,7 +56,8 @@ export default function App() {
         <Navbar />
         <main className="mx-auto max-w-5xl p-6">
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Start />} />
+            <Route path="/books" element={<Home />} />
             <Route path="/books/:id" element={<BookDetail />} />
             <Route
               path="/login"
